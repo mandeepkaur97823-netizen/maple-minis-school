@@ -143,6 +143,19 @@ function SchoolHeader({ currentPage }: { currentPage: SitePage }) {
       {mobileOpen ? (
         <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
           <NavLinks currentPage={currentPage} onNavigate={() => setMobileOpen(false)} />
+          <div className="mobile-nav-quick">
+            <a href={`tel:${school.phoneHref}`} onClick={() => setMobileOpen(false)}>
+              <Phone size={15} aria-hidden="true" /> Call {school.phoneDisplay}
+            </a>
+            <a href={whatsappUrl} target="_blank" rel="noreferrer" onClick={() => setMobileOpen(false)}>
+              <MessageCircle size={15} aria-hidden="true" /> WhatsApp
+            </a>
+            {school.instagramUrl ? (
+              <a href={school.instagramUrl} target="_blank" rel="noreferrer" onClick={() => setMobileOpen(false)}>
+                <Instagram size={15} aria-hidden="true" /> Instagram
+              </a>
+            ) : null}
+          </div>
           <Button asChild className="cta-button mobile-nav-cta">
             <Link
               to="/contact"
